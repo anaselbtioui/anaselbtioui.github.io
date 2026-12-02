@@ -2,6 +2,7 @@
 
 import { wireFolioRail } from "./folio-rail.js";
 import { wireWorkStrip } from "./work-strip.js?v=132";
+import { getRecaptchaToken } from "./recaptcha.js?v=1";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -184,11 +185,14 @@ function mountInquiryForm() {
 
     if (!form.reportValidity()) return;
 
-    const fd = new FormData(form);
-    fd.delete("_gotcha");
-
     submit.disabled = true;
     if (news) news.textContent = "Sending…";
+
+    // Keep _gotcha in the payload: Formspree silently drops submissions
+    // where the honeypot is filled. Stripping it disables that filter.
+    const token = await getRecaptchaToken();
+    const fd = new FormData(form);
+    if (token) fd.set("g-recaptcha-response", token);
 
     try {
       const res = await fetch(endpoint, {

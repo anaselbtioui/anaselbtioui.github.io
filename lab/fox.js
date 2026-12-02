@@ -1,5 +1,7 @@
 // #nobuild: Fox den variant — Formspree inquiry only.
 
+import { getRecaptchaToken } from "../recaptcha.js?v=1";
+
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpqvblgj";
 
 function resolveEndpoint(form) {
@@ -31,9 +33,12 @@ function mountInquiryForm() {
     }
     if (!form.reportValidity()) return;
 
-    const fd = new FormData(form);
     if (news) news.textContent = "Sending…";
     if (submit) submit.disabled = true;
+
+    const token = await getRecaptchaToken();
+    const fd = new FormData(form);
+    if (token) fd.set("g-recaptcha-response", token);
 
     try {
       const res = await fetch(endpoint, {
