@@ -179,7 +179,7 @@ function mountInquiryForm() {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!endpoint) {
-      if (news) news.textContent = "Email anaselbtioui@gmail.com";
+      if (news) news.textContent = "Email hello@anaselbt.com";
       return;
     }
 
@@ -202,7 +202,7 @@ function mountInquiryForm() {
       });
 
       if (!res.ok) {
-        let detail = "Send failed. Write anaselbtioui@gmail.com";
+        let detail = "Send failed. Write hello@anaselbt.com";
         try {
           const data = await res.json();
           if (data?.error) detail = String(data.error);
@@ -218,7 +218,7 @@ function mountInquiryForm() {
       if (news) news.textContent = "Sent.";
       submit.disabled = false;
     } catch {
-      if (news) news.textContent = "Network error. Write anaselbtioui@gmail.com";
+      if (news) news.textContent = "Network error. Write hello@anaselbt.com";
       submit.disabled = false;
     }
   });
